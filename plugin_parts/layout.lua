@@ -62,7 +62,7 @@ function GeneratePageRouting(props)
   colX = GetHorizontalStartPosition(colGap, colX, srcColSelectW)
   InsertLabel(graphics, "Name", colX, headerY, srcColNameW, 16)
   colX = GetHorizontalStartPosition(colGap, colX, srcColNameW)
-  InsertLabel(graphics, "Matrix In", colX, headerY, srcColInputW, 16)
+  --InsertLabel(graphics, "Matrix Input", colX, headerY, srcColInputW, 16)
 
   local rowY = GetVerticalStartPosition(4, headerY, 16)
   for i = 1, srcCount do
@@ -85,12 +85,12 @@ function GeneratePageRouting(props)
     }
     x = GetHorizontalStartPosition(colGap, x, srcColNameW)
 
-    layout["source_matrix_input " .. i] = {
+    --[[layout["source_matrix_input " .. i] = {
       PrettyName = "Source " .. i .. "~Matrix Input",
       Style = "Text",
       Position = { x, rowY },
       Size = { srcColInputW, 16 },
-    }
+    }]]--
 
     rowY = GetVerticalStartPosition(rowGap, rowY, rowH - 4)
   end
@@ -150,7 +150,7 @@ function GeneratePageRouting(props)
   dx = GetHorizontalStartPosition(colGap, dx, dstColRoutedW)
   InsertLabel(graphics, "Route", dx, dstHeaderY, dstColLedW, 16)
   dx = GetHorizontalStartPosition(colGap, dx, dstColLedW)
-  InsertLabel(graphics, "Ignore Auto", dx, dstHeaderY, dstColIgnoreW, 16)
+  --InsertLabel(graphics, "Ignore Auto Route", dx, dstHeaderY, dstColIgnoreW, 16)
 
   local dstRowY = GetVerticalStartPosition(4, dstHeaderY, 16)
   for i = 1, dstCount do
@@ -197,12 +197,12 @@ function GeneratePageRouting(props)
     }
     x = GetHorizontalStartPosition(colGap, x, dstColLedW)
 
-    layout["destination_auto_route_ignore " .. i] = {
+    --[[layout["destination_auto_route_ignore " .. i] = {
       PrettyName = "Destination " .. i .. "~Ignore Auto Route",
       Style = "Button",
-      Position = { x + 20, dstRowY },
-      Size = { 30, 16 },
-    }
+      Position = { x, dstRowY },
+      Size = { dstColIgnoreW, 16 },
+    }]]--
 
     dstRowY = GetVerticalStartPosition(rowGap, dstRowY, rowH - 4)
   end
