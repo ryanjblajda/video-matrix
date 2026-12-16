@@ -54,7 +54,7 @@ function GeneratePageRouting(props)
   local srcRowsH = (srcCount * rowH) + ((srcCount - 1) * rowGap)
   local srcH = groupPadY + 20 + srcRowsH + margin
 
-  InsertGroupBox(graphics, "Sources (Select)", srcX, srcY, srcW, srcH)
+  InsertGroupBox(graphics, "Source Select", srcX, srcY, srcW, srcH)
 
   local headerY = GetVerticalStartPosition(0, srcY, 28)
   local colX = GetHorizontalStartPosition(0, srcX, groupPadX)
@@ -136,7 +136,7 @@ function GeneratePageRouting(props)
   local dstRowsH = (dstCount * rowH) + ((dstCount - 1) * rowGap)
   local dstH = groupPadY + 20 + dstRowsH + margin
 
-  InsertGroupBox(graphics, "Destinations (Route)", dstX, dstY, dstW, dstH)
+  InsertGroupBox(graphics, "Destination Routing", dstX, dstY, dstW, dstH)
 
   local dstHeaderY = GetVerticalStartPosition(0, dstY, 28)
   local dx = GetHorizontalStartPosition(0, dstX, groupPadX)
@@ -241,7 +241,7 @@ function GeneratePageSetup(props)
   local srcRowsH = (srcCount * rowH) + ((srcCount - 1) * rowGap)
   local srcH = groupPadY + 20 + srcRowsH + margin
 
-  InsertGroupBox(graphics, "Source Setup", srcX, srcY, srcW, srcH)
+  InsertGroupBox(graphics, "Sources", srcX, srcY, srcW, srcH)
 
   local headerY = GetVerticalStartPosition(0, srcY, 28)
   local x = GetHorizontalStartPosition(0, srcX, groupPadX)
