@@ -74,7 +74,7 @@ if Controls then
 
     for match in string.gmatch(destinations.String, "(%d+)") do
       local destination = tonumber(match)
-      if destination <= #Controls.destination_name then
+      if destination <= #Controls.destination_name and destination ~= nil then
         local message = string.format("add destination %d [%s] for secondary output source = %d [%s]", destination, Controls.destination_name[destination].String, index, Controls.source_name[index].String)
         Message("OnSourceSecondaryOutputDestinationsChanged", ErrorLevels.Debug, message)
         --add items to the end of the table
