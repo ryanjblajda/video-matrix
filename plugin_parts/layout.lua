@@ -50,7 +50,7 @@ function GeneratePageRouting(props)
   local srcColSelectW = 50
   local srcColNameW = 160
   local srcColInputW = 80
-  local srcW = groupPadX + srcColSelectW + colGap + srcColNameW + colGap + srcColInputW + groupPadX
+  local srcW = groupPadX + srcColSelectW + colGap + srcColNameW + colGap + groupPadX
   local srcRowsH = (srcCount * rowH) + ((srcCount - 1) * rowGap)
   local srcH = groupPadY + 20 + srcRowsH + margin
 
