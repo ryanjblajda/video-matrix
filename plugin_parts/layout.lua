@@ -47,7 +47,7 @@ function GeneratePageRouting(props)
   -- Sources (Select) group
   local srcX = margin
   local srcY = margin
-  local srcColSelectW = 40
+  local srcColSelectW = 50
   local srcColNameW = 160
   local srcColInputW = 80
   local srcW = groupPadX + srcColSelectW + colGap + srcColNameW + colGap + srcColInputW + groupPadX
@@ -131,8 +131,8 @@ function GeneratePageRouting(props)
   local dstColCurrentW = 160
   local dstColRoutedW = 80
   local dstColLedW = 35
-  local dstColIgnoreW = 70
-  local dstW = groupPadX + dstColSendW + colGap + dstColNameW + colGap + dstColCurrentW + colGap + dstColRoutedW + colGap + dstColLedW + colGap + dstColIgnoreW + groupPadX
+  local dstColIgnoreW = 120
+  local dstW = groupPadX + dstColSendW + colGap + dstColNameW + colGap + dstColCurrentW + colGap + dstColRoutedW + colGap + dstColLedW + groupPadX
   local dstRowsH = (dstCount * rowH) + ((dstCount - 1) * rowGap)
   local dstH = groupPadY + 20 + dstRowsH + margin
 
@@ -233,9 +233,9 @@ function GeneratePageSetup(props)
   local colBtnLabelW = 150
   local colLabelW = 150
   local colMatrixInW = 70
-  local colHas2ndW = 55
-  local col2ndSourceW = 70
-  local col2ndDestW = 320
+  local colHas2ndW = 90
+  local col2ndSourceW = 120
+  local col2ndDestW = 220
 
   local srcW = groupPadX + colVisibleW + colGap + colNameW + colGap + colBtnLabelW + colGap + colLabelW + colGap + colMatrixInW + colGap + colHas2ndW + colGap + col2ndSourceW + colGap + col2ndDestW + groupPadX
   local srcRowsH = (srcCount * rowH) + ((srcCount - 1) * rowGap)
@@ -268,8 +268,8 @@ function GeneratePageSetup(props)
     layout["source_visible " .. i] = {
       PrettyName = "Source " .. i .. "~Visible",
       Style = "Button",
-      Position = { x + 10, rowY },
-      Size = { 30, 16 },
+      Position = { x, rowY },
+      Size = { colVisibleW, 16 },
     }
     x = GetHorizontalStartPosition(colGap, x, colVisibleW)
 
@@ -308,8 +308,8 @@ function GeneratePageSetup(props)
     layout["source_has_secondary_output " .. i] = {
       PrettyName = "Source " .. i .. "~Has Secondary Output",
       Style = "Button",
-      Position = { x + 12, rowY },
-      Size = { 30, 16 },
+      Position = { x , rowY },
+      Size = { colHas2ndW, 16 },
     }
     x = GetHorizontalStartPosition(colGap, x, colHas2ndW)
 
@@ -339,9 +339,9 @@ function GeneratePageSetup(props)
   local dColNameW = 150
   local dColBtnLabelW = 150
   local dColLabelW = 150
-  local dColIgnoreW = 70
-  local dColFollowEnW = 70
-  local dColFollowDestW = 80
+  local dColIgnoreW = 110
+  local dColFollowEnW = 90
+  local dColFollowDestW = 100
 
   local dstW = groupPadX + dColVisibleW + colGap + dColNameW + colGap + dColBtnLabelW + colGap + dColLabelW + colGap + dColIgnoreW + colGap + dColFollowEnW + colGap + dColFollowDestW + groupPadX
   local dstRowsH = (dstCount * rowH) + ((dstCount - 1) * rowGap)
@@ -372,8 +372,8 @@ function GeneratePageSetup(props)
     layout["destination_visible " .. i] = {
       PrettyName = "Destination " .. i .. "~Visible",
       Style = "Button",
-      Position = { x + 10, dRowY },
-      Size = { 30, 16 },
+      Position = { x, dRowY },
+      Size = { dColVisibleW, 16 },
     }
     x = GetHorizontalStartPosition(colGap, x, dColVisibleW)
 
@@ -404,16 +404,16 @@ function GeneratePageSetup(props)
     layout["destination_auto_route_ignore " .. i] = {
       PrettyName = "Destination " .. i .. "~Ignore Auto Route",
       Style = "Button",
-      Position = { x + 20, dRowY },
-      Size = { 30, 16 },
+      Position = { x, dRowY },
+      Size = { dColIgnoreW, 16 },
     }
     x = GetHorizontalStartPosition(colGap, x, dColIgnoreW)
 
     layout["destination_to_follow_enabled " .. i] = {
       PrettyName = "Destination " .. i .. "~Follow Enabled",
       Style = "Button",
-      Position = { x + 20, dRowY },
-      Size = { 30, 16 },
+      Position = { x, dRowY },
+      Size = { dColFollowEnW, 16 },
     }
     x = GetHorizontalStartPosition(colGap, x, dColFollowEnW)
 
