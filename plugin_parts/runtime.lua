@@ -43,6 +43,24 @@ if Controls then
   -- store a prior desired parent so that the child can be removed without searching the whole table
   PriorParentFollowDestinationTracker = {}
 
+  function SearchTable(array, value)
+    local result = nil
+
+    if type(array) == "table" then
+      for index, object in pairs(array) do
+        if value == object then
+          result = index
+          Message("SearchTable", ErrorLevels.Debug, string.format("found value %d @ index %d in provided array", value, index))
+          break
+        end
+      end
+    else
+      Message("SearchTable", ErrorLevels.Error, "object provided is not table!")
+    end
+
+    return result
+  end
+
 
   --- CONTROL EVENT HANDLERS
   function OnDestinationToFollowEnableChanged(index, enabled)
