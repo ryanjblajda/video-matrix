@@ -116,6 +116,12 @@ if Controls then
 
     Controls.destination_to_follow[index].IsDisabled = not enabled.Boolean
     Controls.destination_auto_route_ignore[index].IsDisabled = enabled.Boolean
+
+    if enabled.Boolean then
+      FollowDestination(Controls.destination_to_follow[index].Value, index)
+    else
+      UnfollowDestination(PriorParentFollowDestinationTracker[index], index)
+    end
   end
 
   function OnDestinationToFollowChanged(index, follow)
