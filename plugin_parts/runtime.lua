@@ -341,6 +341,19 @@ if Controls then
       Controls.send_to_destination_os[output].Boolean = false
       Message("Route", ErrorLevels.Debug, "send to destination led = off")
     end, 0.25)
+  function RouteFollowers(input, destination)
+    local followers = FollowDestinationTracker[destination]
+
+    if followers and type(followers) == "table" then
+      for index, follower in pairs(followers) do
+        if Controls.destination_to_follow_enabled[follower].Boolean then
+          Message("RouteFollowers", ErrorLevels.Debug, string.format("parent destination [%d] -> causing input %d route to follower destination %d @ table index %d", destination, input, follower, index))
+          Route(input, follower)
+        else
+          Message("RouteFollowers", ErrorLevels.Warning, string.format("destination [%d] -> following not enabled", destination, input, follower, index))
+        end
+      end
+    end
   end
 
   function RouteSource(source, destination)
@@ -355,7 +368,7 @@ if Controls then
       end
 
       Route(input, destination)
-      SetRouteSourceCurrentSourceText(destination)
+      RouteFollowers(input, destination)
     end
   end
 
