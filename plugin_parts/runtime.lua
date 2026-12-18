@@ -330,9 +330,13 @@ if Controls then
   --- OPERATIONAL METHODS
   function Route(input, output)
     Message("Route", ErrorLevels.Info, string.format("input %d -> output %d", input, output))
+    
     Controls.send_to_destination_value[output].Value = input
+    
     Message("Route", ErrorLevels.Debug, "send to destination led = on")
+    
     Controls.send_to_destination_os[output].Boolean = true
+    
     Timer.CallAfter(function()
       Controls.send_to_destination_os[output].Boolean = false
       Message("Route", ErrorLevels.Debug, "send to destination led = off")
