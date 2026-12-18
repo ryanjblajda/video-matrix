@@ -341,6 +341,10 @@ if Controls then
       Controls.send_to_destination_os[output].Boolean = false
       Message("Route", ErrorLevels.Debug, "send to destination led = off")
     end, 0.25)
+
+    SetRouteSourceCurrentSourceText(output)
+  end
+
   function RouteFollowers(input, destination)
     local followers = FollowDestinationTracker[destination]
 
