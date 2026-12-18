@@ -61,6 +61,32 @@ if Controls then
     return result
   end
 
+  function UnfollowDestination(parent, child)
+    if parent ~= nil then
+      if parent ~= 0 and parent <= #Controls.destination_name then
+        local children = FollowDestinationTracker[parent]
+
+        if children ~= nil and type(children) == "table" then
+          local index = SearchTable(children, child)
+          if index then 
+            local removed = table.remove(children, index) 
+            Message("UnfollowDestination", ErrorLevels.Debug, string.format("removed child %d from parent destination %d [%s]", removed, parent, Controls.destination_name[parent].String))
+          end
+          FollowDestinationTracker[parent] = children
+          PriorParentFollowDestinationTracker[child] = 0
+
+          Message("UnfollowDestination", ErrorLevels.Debug, string.format("attempt to unfollow parent destination %d [%s]", parent, Controls.destination_name[parent].String))
+        else
+          Message("UnfollowDestination", ErrorLevels.Debug, string.format("cannot unfollow parent destination %d [%s] -> no children exist!", parent, Controls.destination_name[parent].String))
+        end
+      else
+        Message("UnfollowDestination", ErrorLevels.Warning, string.format("cannot unfollow destination %d -> invalid!", parent))
+      end
+    else
+      Message("UnfollowDestination", ErrorLevels.Warning, string.format("cannot unfollow destination nil -> invalid!", parent))
+    end
+  end
+
 
   --- CONTROL EVENT HANDLERS
   function OnDestinationToFollowEnableChanged(index, enabled)
