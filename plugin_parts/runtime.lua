@@ -38,6 +38,11 @@ if Controls then
   PriorSecondaryOutputTracker = {}
   -- allow logic to convert what input is what source
   InputSourceMap = {}
+  -- store the destinations following a specific destination parent
+  FollowDestinationTracker = {}
+  -- store a prior desired parent so that the child can be removed without searching the whole table
+  PriorParentFollowDestinationTracker = {}
+
 
   --- CONTROL EVENT HANDLERS
   function OnDestinationToFollowEnableChanged(index, enabled)
