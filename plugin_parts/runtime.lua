@@ -130,8 +130,10 @@ if Controls then
     if follow.Value ~= 0 then
       local following = Controls.destination_name[follow.Value].String
       Message('OnDestinationToFollowChanged', ErrorLevels.Debug, string.format("destination %d [%s] should follow -> destination %d [%s]", index, name, math.floor(follow.Value), following))
+      FollowDestination(follow.Value, index)
     else
       Message('OnDestinationToFollowChanged', ErrorLevels.Debug, string.format("destination %d [%s] cannot follow -> destination %d", index, name, math.floor(follow.Value)))
+      UnfollowDestination(PriorParentFollowDestinationTracker[index], index)
     end
   end
 
