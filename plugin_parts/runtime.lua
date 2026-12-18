@@ -87,6 +87,27 @@ if Controls then
     end
   end
 
+  function FollowDestination(parent, child)
+    --unfollow any previous destination
+    UnfollowDestination(parent, child)
+
+    if parent ~= 0 and parent <= #Controls.destination_name then
+      if FollowDestinationTracker[parent] == nil then
+        Message("FollowDestination", ErrorLevels.Info, string.format("creating table to store children following destination %d [%s]", parent, Controls.destination_name[parent].String))
+        FollowDestinationTracker[parent] = { child }
+      else
+        Message("FollowDestination", ErrorLevels.Debug, string.format("destination %d [%s] currently has %d children following it", parent, Controls.destination_name[parent].String, #FollowDestinationTracker[parent]))
+        local children = FollowDestinationTracker[parent]
+        table.insert(children, child)
+        FollowDestinationTracker[parent] = children
+        --store the prior parent in the table for later use
+        PriorParentFollowDestinationTracker[child] = parent
+        Message("FollowDestination", ErrorLevels.Debug, string.format("destination %d [%s] now has %d children following it", parent, Controls.destination_name[parent].String, #FollowDestinationTracker[parent]))
+      end
+    else
+      Message("UnfollowDestination", ErrorLevels.Warning, string.format("destination %d invalid!", parent))
+    end
+  end
 
   --- CONTROL EVENT HANDLERS
   function OnDestinationToFollowEnableChanged(index, enabled)
